@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مراجعة Java للاختبار</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', Arial, sans-serif;
+            background: linear-gradient(135deg, #eef6ff, #f7f3ff);
+            color: #1f2937;
+            line-height: 1.8;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 18px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border-radius: 28px;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.22);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.92);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 7px;
+            background: var(--accent);
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 23px;
+            color: #111827;
+        }
+
+        .desc {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin: 12px 0;
+            font-size: 15px;
+        }
+
+        pre {
+            direction: ltr;
+            text-align: left;
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 16px;
+            border-radius: 18px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 14px 0;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        code {
+            font-family: Consolas, Monaco, monospace;
+        }
+
+        .result {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .note {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #7c2d12;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .output-box {
+            direction: ltr;
+            text-align: left;
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-family: Consolas, Monaco, monospace;
+            color: #0f172a;
+            margin-top: 8px;
+            white-space: pre-line;
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #3730a3;
+            font-weight: 700;
+            margin: 3px;
+            font-size: 14px;
+        }
+
+        .summary {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            margin-top: 26px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            font-size: 15px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #fff;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .card, .summary, .hero {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+            pre {
+                white-space: pre-wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>مراجعة Java للاختبار العملي</h1>
+           
+        </section>
+
+        <section class="grid">
+            <div class="card" style="--accent: linear-gradient(135deg,#2563eb,#38bdf8);">
+                <div class="title-row">
+                    <div class="icon">if</div>
+                    <h2>جملة if / else if / else</h2>
+                </div>
+                <div class="desc">تستخدم لاختيار نتيجة حسب تحقق الشرط. يتم فحص الشروط من الأعلى إلى الأسفل.</div>
+                <pre><code>int g = 20;
+
+if(g &gt;= 90){
+    System.out.println("A");
+}
+else if(g &gt;= 80){
+    System.out.println("B");
+}
+else if(g &gt;= 70){
+    System.out.println("C");
+}
+else if(g &gt;= 60){
+    System.out.println("D");
+}
+else{
+    System.out.println("F");
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">F</div>
+                <div class="note">لأن قيمة g تساوي 20، فهي أقل من 60، لذلك يتم تنفيذ else.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#7c3aed,#c084fc);">
+                <div class="title-row">
+                    <div class="icon">sw</div>
+                    <h2>جملة switch</h2>
+                </div>
+                <div class="desc">تستخدم عندما يكون عندنا قيمة واحدة ونريد مقارنتها بعدة حالات.</div>
+                <pre><code>int x = 1;
+
+switch(x){
+    case 1:
+        System.out.println("السبت");
+        break;
+    case 2:
+        System.out.println("الأحد");
+        break;
+    default:
+        System.out.println("not Found");
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">السبت</div>
+                <div class="note">كلمة break تمنع البرنامج من الانتقال للحالات التالية.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#059669,#34d399);">
+                <div class="title-row">
+                    <div class="icon">for</div>
+                    <h2>حلقة for</h2>
+                </div>
+                <div class="desc">تستخدم عندما نعرف عدد مرات التكرار مسبقًا.</div>
+                <pre><code>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(i);
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">1
+2
+3
+4
+5</div>
+                <div class="note">i++ تعني زيادة قيمة i بمقدار 1 بعد كل دورة.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#ea580c,#fb923c);">
+                <div class="title-row">
+                    <div class="icon">wh</div>
+                    <h2>حلقة while</h2>
+                </div>
+                <div class="desc">تستمر الحلقة طالما الشرط صحيح.</div>
+                <pre><code>int i = 1;
+
+while(i &lt;= 5)
+{
+    System.out.println(i);
+    i++;
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">1
+2
+3
+4
+5</div>
+                <div class="note">مهم جدًا زيادة i داخل الحلقة حتى لا تصبح الحلقة لا نهائية.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#dc2626,#f87171);">
+                <div class="title-row">
+                    <div class="icon">do</div>
+                    <h2>حلقة do while</h2>
+                </div>
+                <div class="desc">تنفذ الأوامر مرة واحدة على الأقل، ثم تفحص الشرط.</div>
+                <pre><code>int x = 6;
+
+do{
+    System.out.println(x);
+    x++;
+}
+while(x &lt;= 5);</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">6</div>
+                <div class="note">رغم أن الشرط غير صحيح، إلا أن do while تنفذ مرة واحدة قبل فحص الشرط.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#0891b2,#22d3ee);">
+                <div class="title-row">
+                    <div class="icon">اسم</div>
+                    <h2>طباعة الاسم عدة مرات</h2>
+                </div>
+                <div class="desc">مثال على تكرار نص ثابت خمس مرات.</div>
+                <pre><code>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println("Basem");
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">Basem
+Basem
+Basem
+Basem
+Basem</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#4f46e5,#818cf8);">
+                <div class="title-row">
+                    <div class="icon">*</div>
+                    <h2>طباعة نجوم في سطر واحد</h2>
+                </div>
+                <div class="desc">استخدام print يجعل الطباعة في نفس السطر.</div>
+                <pre><code>for (int i = 1; i &lt;= 6; i++) {
+    System.out.print("*");
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">******</div>
+                <div class="note">الفرق: print لا ينزل سطر جديد، أما println ينزل سطر جديد.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#be123c,#fb7185);">
+                <div class="title-row">
+                    <div class="icon">**</div>
+                    <h2>نجوم تنازلية باستخدام حلقتين</h2>
+                </div>
+                <div class="desc">الحلقة الخارجية تحدد عدد الأسطر، والداخلية تطبع النجوم.</div>
+                <pre><code>for (int i = 8; i &gt;= 1; i--) {
+    for (int j = 1; j &lt;= i; j++) {
+        System.out.print("*");
+    }
+    System.out.println();
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">********
+*******
+******
+*****
+****
+***
+**
+*</div>
+                <div class="note">i-- تعني إنقاص قيمة i بمقدار 1 في كل دورة.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#0f766e,#2dd4bf);">
+                <div class="title-row">
+                    <div class="icon">15</div>
+                    <h2>طباعة أعداد تنازلية</h2>
+                </div>
+                <div class="desc">تبدأ من 15 وتنقص حتى تصل إلى 11.</div>
+                <pre><code>int x = 15;
+
+while(x &gt;= 11)
+{
+    System.out.println(x);
+    x--;
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">15
+14
+13
+12
+11</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#9333ea,#d946ef);">
+                <div class="title-row">
+                    <div class="icon">ف</div>
+                    <h2>طباعة الأعداد الفردية</h2>
+                </div>
+                <div class="desc">العدد الفردي هو العدد الذي باقي قسمته على 2 يساوي 1.</div>
+                <pre><code>int x = 15;
+
+while(x &gt;= 5)
+{
+    if(x % 2 == 1)
+    {
+        System.out.println(x);
+    }
+    x--;
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">15
+13
+11
+9
+7
+5</div>
+                <div class="note">الرمز % يعطي باقي القسمة.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#16a34a,#86efac);">
+                <div class="title-row">
+                    <div class="icon">ز</div>
+                    <h2>طباعة الأعداد الزوجية</h2>
+                </div>
+                <div class="desc">العدد الزوجي هو العدد الذي باقي قسمته على 2 يساوي 0.</div>
+                <pre><code>int x = 0;
+
+while(x &lt;= 100)
+{
+    if(x % 2 == 0)
+    {
+        System.out.println(x);
+    }
+    x++;
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">0
+2
+4
+6
+...
+100</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#1d4ed8,#60a5fa);">
+                <div class="title-row">
+                    <div class="icon">د</div>
+                    <h2>دالة بدون باراميتر وبدون return</h2>
+                </div>
+                <div class="desc">الدالة تنفذ أمرًا معينًا عند استدعائها.</div>
+                <pre><code>public static void greeting()
+{
+    System.out.println("Welcome java");
+}
+
+public static void main(String[] args) {
+    greeting();
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">Welcome java</div>
+                <div class="note">void تعني أن الدالة لا ترجع قيمة.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#ca8a04,#facc15);">
+                <div class="title-row">
+                    <div class="icon">+</div>
+                    <h2>دالة ترجع قيمة return</h2>
+                </div>
+                <div class="desc">هذه الدالة تستقبل رقمين وترجع مجموعهما.</div>
+                <pre><code>public static int sum(int x, int y)
+{
+    return x + y;
+}
+
+public static void main(String[] args) {
+    System.out.println(sum(10, 12));
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">22</div>
+                <div class="note">int قبل اسم الدالة يعني أن الدالة ترجع عددًا صحيحًا.</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#64748b,#94a3b8);">
+                <div class="title-row">
+                    <div class="icon">M</div>
+                    <h2>دالة جاهزة Math.max</h2>
+                </div>
+                <div class="desc">دالة جاهزة في Java ترجع العدد الأكبر بين رقمين.</div>
+                <pre><code>System.out.println(Math.max(5, 9));</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">9</div>
+            </div>
+
+            <div class="card" style="--accent: linear-gradient(135deg,#db2777,#f472b6);">
+                <div class="title-row">
+                    <div class="icon">loop</div>
+                    <h2>دالة تحتوي على حلقة</h2>
+                </div>
+                <div class="desc">يمكن وضع حلقة داخل دالة ثم استدعاء الدالة من main.</div>
+                <pre><code>public static void loop()
+{
+    for (int i = 5; i &lt;= 10; i++) {
+        System.out.println(i);
+    }
+}
+
+public static void main(String[] args) {
+    loop();
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">5
+6
+7
+8
+9
+10</div>
+            </div>
+                    <div class="card wide" style="--accent: linear-gradient(135deg,#0ea5e9,#67e8f9);">
+                <div class="title-row">
+                    <div class="icon">1D</div>
+                    <h2>المصفوفة أحادية البعد</h2>
+                </div>
+                <div class="desc">تخزن مجموعة من القيم من نفس النوع داخل متغير واحد.</div>
+                <pre><code>int[] arr = {10, 20, 30, 40, 50};
+
+// طول المصفوفة
+System.out.println(arr.length);
+
+// طباعة جميع العناصر
+for(int i = 0; i < arr.length; i++){
+    System.out.println(arr[i]);
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">5
+10
+20
+30
+40
+50</div>
+                <div class="note">length يعطي عدد العناصر داخل المصفوفة.</div>
+            </div>
+
+            <div class="card wide" style="--accent: linear-gradient(135deg,#22c55e,#86efac);">
+                <div class="title-row">
+                    <div class="icon">2D</div>
+                    <h2>المصفوفة ثنائية البعد</h2>
+                </div>
+                <div class="desc">مصفوفة داخل مصفوفة (صفوف وأعمدة).</div>
+                <pre><code>int[][] arr = {
+    {1,2,3},
+    {4,5,6},
+    {7,8,9}
+};
+
+// عدد الصفوف
+System.out.println(arr.length);
+
+// طباعة جميع العناصر
+for(int i = 0; i < arr.length; i++){
+    for(int j = 0; j < arr[i].length; j++){
+        System.out.print(arr[i][j] + " ");
+    }
+    System.out.println();
+}</code></pre>
+                <div class="result">الناتج المتوقع:</div>
+                <div class="output-box">3
+1 2 3
+4 5 6
+7 8 9</div>
+                <div class="note">arr.length = عدد الصفوف، و arr[i].length = عدد الأعمدة.</div>
+            </div>
+
+        </section>
+
+        <section class="summary">
+            <h2>خريطة سريعة للمراجعة</h2>
+            <div style="margin-bottom: 14px;">
+                <span class="pill">if: قرار حسب شرط</span>
+                <span class="pill">switch: اختيار من حالات</span>
+                <span class="pill">for: تكرار بعدد معروف</span>
+                <span class="pill">while: تكرار بشرط</span>
+                <span class="pill">do while: تنفذ مرة على الأقل</span>
+                <span class="pill">method: دالة قابلة للاستدعاء</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الأمر</th>
+                        <th>متى أستخدمه؟</th>
+                        <th>كلمة مهمة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>if</td>
+                        <td>عندما أريد تنفيذ أمر حسب تحقق شرط</td>
+                        <td>else</td>
+                    </tr>
+                    <tr>
+                        <td>switch</td>
+                        <td>عندما أقارن قيمة واحدة بعدة احتمالات</td>
+                        <td>case / break</td>
+                    </tr>
+                    <tr>
+                        <td>for</td>
+                        <td>عندما أعرف عدد مرات التكرار</td>
+                        <td>i++ / i--</td>
+                    </tr>
+                    <tr>
+                        <td>while</td>
+                        <td>عندما أكرر طالما الشرط صحيح</td>
+                        <td>condition</td>
+                    </tr>
+                    <tr>
+                        <td>do while</td>
+                        <td>عندما أريد التنفيذ مرة واحدة على الأقل</td>
+                        <td>do</td>
+                    </tr>
+                    <tr>
+                        <td>method</td>
+                        <td>لتنظيم الكود وإعادة استخدامه</td>
+                        <td>return / void</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
